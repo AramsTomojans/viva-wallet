@@ -1,0 +1,61 @@
+{
+  "name": "viva-wallet",
+  "version": "0.1.0",
+  "description": "Node.js client for Viva Wallet (Viva.com) payments: Smart Checkout orders, payment verification, webhooks, refunds, pre-auth capture and recurring charges. TypeScript, no dependencies.",
+  "keywords": [
+    "viva",
+    "viva-wallet",
+    "vivawallet",
+    "viva.com",
+    "payments",
+    "smart-checkout",
+    "checkout",
+    "webhook",
+    "refund",
+    "greece",
+    "ecommerce"
+  ],
+  "homepage": "https://github.com/AramsTomojans/viva-wallet#readme",
+  "bugs": {
+    "url": "https://github.com/AramsTomojans/viva-wallet/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AramsTomojans/viva-wallet.git"
+  },
+  "license": "MIT",
+  "author": "Arams Tomojans",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "lint": "eslint .",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.39.5",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}
